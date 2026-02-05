@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Secret Journey|2026 Date Night Calendar</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-love: #ff4d6d;
+            --deep-rose: #c9184a;
+            --soft-pink: #ffb3c1;
+            --night-sky: #0a0104;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.08);
+            --silver: linear-gradient(135deg, #d1d5db 0%, #9ca3af 50%, #4b5563 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* More romantic, pulsing deep-red background */
+            background: radial-gradient(circle at center, #2d0a15 0%, #1a050d 40%, var(--night-sky) 100%);
+            color: #fff;
+            font-family: 'Palatino', 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Animated background pulse */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 77, 109, 0.05) 0%, transparent 70%);
+            animation: pulseBg 8s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes pulseBg {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .background-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-love);
+            opacity: 0.15;
+            animation: float 12s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .main-card {
+            position: relative;
+            z-index: 10;
+            width: 95%;
+            max-width: 480px;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 40px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(255, 77, 109, 0.1);
+        }
+
+        .romance-header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, var(--soft-pink), var(--primary-love), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--soft-pink);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(255, 77, 109, 0.15);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--primary-love);
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .secret-input {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--primary-love);
+            border-radius: 15px;
+            padding: 18px;
+            color: white;
+            text-align: center;
+            font-size: 1.8rem;
+            width: 180px;
+            outline: none;
+            margin-bottom: 25px;
+            letter-spacing: 10px;
+            box-shadow: inset 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+
+        #content-area {
+            display: none;
+            position: relative;
+            min-height: 520px;
+        }
+
+        .position-step {
+            display: none;
+            animation: fadeIn 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .position-step.active {
+            display: block;
+        }
+
+        .scratch-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--gold);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+            background: #000;
+        }
+
+        .under-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.2);
+            transition: transform 7s ease;
+        }
+
+        .under-image.zoomed {
+            transform: scale(1);
+        }
+
+        .silver-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--silver);
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 6s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+
+        .silver-layer.scratched {
+            transform: translateY(110%);
+        }
+
+        .silver-layer::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: -10%;
+            width: 120%;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.6), transparent);
+            box-shadow: 0 -5px 25px 5px var(--gold);
+            filter: blur(10px);
+        }
+
+        .scratch-prompt {
+            z-index: 3;
+            background: var(--gold);
+            padding: 16px 32px;
+            border-radius: 50px;
+            color: #1a050d;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .scratch-prompt.hidden {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        .tier-title {
+            color: var(--gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .pos-name { font-size: 1.6rem; margin-bottom: 12px; color: var(--soft-pink); font-weight: 300; }
+        
+        .plan-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            text-align: left;
+            padding: 0 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(10px);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .detail-item i { color: var(--primary-love); flex-shrink: 0; margin-top: 3px; filter: drop-shadow(0 0 5px var(--primary-love)); }
+
+        .detail-item.show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 1s ease;
+        }
+
+        .navigation-btns {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease 6.5s;
+        }
+
+        .navigation-btns.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-action {
+            background: linear-gradient(45deg, var(--deep-rose), var(--primary-love));
+            border: none;
+            color: #fff;
+            padding: 14px 35px;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: 0.4s;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-action:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5); 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        #error-msg { color: var(--primary-love); margin-top: 15px; display: none; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <div class="background-hearts" id="heart-container"></div>
+
+    <div class="main-card">
+        <div class="romance-header">
+            <span class="date-badge" id="current-date"></span>
+            <h1>Secret Journey</h1>
+            <p class="subtitle">Tonight, just us.</p>
+        </div>
+
+        <!-- STEP 1: PIN -->
+        <div id="access-screen">
+            <p style="margin-bottom: 25px; opacity: 0.8; font-size: 1rem;">Unlock the evening's secrets:</p>
+            <input type="password" id="pin-input" class="secret-input" maxlength="4" placeholder="••••">
+            <br>
+            <button class="btn-action" onclick="checkPin()">Begin the Magic</button>
+            <p id="error-msg">Incorrect. Use the code of our love.</p>
+        </div>
+
+        <!-- STEP 2: CONTENT AREA -->
+        <div id="content-area">
+            <div id="step-container">
+                <!-- Steps injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SECRET_PIN = "1212"; 
+        let currentStep = 0;
+
+        // Progressive Date Night Plans: Each step is "better" (deeper) than the last
+        const datePool = [
+            { 
+                title: "Step I: The Warmth", 
+                activity: "A slow dance by the glow of a single candle, letting the world fade away.", 
+                atmosphere: "Fragrance of vanilla and soft acoustics.",
+                kamasutra: "The Seated Lotus: A soulful face-to-face embrace to align your hearts.",
+                img: "https://images.unsplash.com/photo-1516589174184-c6606450dd56?q=80&w=500"
+            },
+            { 
+                title: "Step II: The Deepening", 
+                activity: "A blindfolded journey of touch, using silk and ice to explore sensations.", 
+                atmosphere: "Notes of sandalwood and chilled champagne.",
+                kamasutra: "The Swirled Knot: Lying side-by-side, legs entwined, discovering every curve.",
+                img: "https://images.unsplash.com/photo-1518196775791-2e1249655849?q=80&w=500"
+            },
+            { 
+                title: "Step III: The Zenith", 
+                activity: "Warm massage oil and whispered desires under silk sheets.", 
+                atmosphere: "Deep amber light and the scent of night-blooming jasmine.",
+                kamasutra: "The Bridge of Sighs: A powerful, elevated union symbolizing peak passion.",
+                img: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=500"
+            }
+        ];
+
+        window.onload = () => {
+            lucide.createIcons();
+            const container = document.getElementById('heart-container');
+            for (let i = 0; i < 20; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart';
+                h.innerHTML = '<i data-lucide="heart" fill="currentColor"></i>';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = Math.random() * 100 + 'vh';
+                h.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                h.style.animationDelay = (Math.random() * 10) + 's';
+                h.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                container.appendChild(h);
+            }
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            initSteps();
+        };
+
+        function initSteps() {
+            const labels = ["The Awakening", "The Seduction", "The Union"];
+            const stepsHtml = [];
+
+            datePool.forEach((item, i) => {
+                stepsHtml.push(`
+                    <div class="position-step" id="step-${i}">
+                        <div class="tier-title">${labels[i]}</div>
+                        <div class="scratch-container">
+                            <button class="scratch-prompt" id="prompt-${i}" onclick="scratchEffect(${i})">
+                                Scratch Slowly
+                            </button>
+                            <div class="silver-layer" id="layer-${i}"></div>
+                            <img src="${item.img}" class="under-image" id="img-${i}">
+                        </div>
+                        <div id="info-block-${i}">
+                            <h2 class="pos-name" id="name-${i}" style="opacity:0; transition: opacity 2s ease 4s;">${item.title}</h2>
+                            <div class="plan-details">
+                                <div class="detail-item" id="detail-a-${i}">
+                                    <i data-lucide="music"></i>
+                                    <span><strong>The Plan:</strong> ${item.activity}</span>
+                                </div>
+                                <div class="detail-item" id="detail-b-${i}">
+                                    <i data-lucide="sparkles"></i>
+                                    <span><strong>Mood:</strong> ${item.atmosphere}</span>
+                                </div>
+                                <div class="detail-item" id="detail-c-${i}">
+                                    <i data-lucide="flame"></i>
+                                    <span><strong>Connection:</strong> ${item.kamasutra}</span>
+                                </div>
+                            </div>
+                            <div class="navigation-btns" id="nav-${i}">
+                                ${i < 2 ? `<button class="btn-action" onclick="nextStep()">Venture Deeper</button>` : `<button class="btn-action" onclick="location.reload()">Return to Reality</button>`}
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+            document.getElementById('step-container').innerHTML = stepsHtml.join('');
+            lucide.createIcons();
+        }
+
+        function checkPin() {
+            const input = document.getElementById('pin-input');
+            if (input.value === SECRET_PIN) {
+                document.getElementById('access-screen').style.display = 'none';
+                document.getElementById('content-area').style.display = 'block';
+                document.getElementById('step-0').classList.add('active');
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+                input.value = "";
+            }
+        }
+
+        function scratchEffect(index) {
+            const prompt = document.getElementById(`prompt-${index}`);
+            const layer = document.getElementById(`layer-${index}`);
+            const img = document.getElementById(`img-${index}`);
+            const name = document.getElementById(`name-${index}`);
+            const nav = document.getElementById(`nav-${index}`);
+
+            prompt.classList.add('hidden');
+            layer.classList.add('scratched');
+            img.classList.add('zoomed');
+            
+            setTimeout(() => { name.style.opacity = "1"; }, 100);
+            
+            // Sequential stagger for details
+            setTimeout(() => { document.getElementById(`detail-a-${index}`).classList.add('show'); }, 4000);
+            setTimeout(() => { document.getElementById(`detail-b-${index}`).classList.add('show'); }, 5000);
+            setTimeout(() => { document.getElementById(`detail-c-${index}`).classList.add('show'); }, 6000);
+            
+            setTimeout(() => { nav.classList.add('show'); }, 6500);
+        }
+
+        function nextStep() {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep++;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+        }
+
+        document.getElementById('pin-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPin();
+        });
+    </script>
+</body>
+</html>
